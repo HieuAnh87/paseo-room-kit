@@ -7,7 +7,7 @@ Provider:
 ```text
 opencode-peer
   → ~/.local/bin/opencode-paseo-peer
-  → opencode --pure acp
+  → opencode serve ... (native adapter)
   → ~/.config/opencode/paseo-peer.json
 ```
 
@@ -15,7 +15,11 @@ OpenCode hiện chỉ có Peer research qua AI Box. Các vai trò OpenCode
 Supervisor/Lead của budget stack đã được gỡ. Peer dùng config riêng,
 không nhận control MCP và không được native task delegation.
 
-Wrapper hiện tại cố ý dùng `--pure` để OpenCode Peer không tự dựng một control plane khác. Catalog được rút gọn còn:
+Từ baseline Paseo 0.18.2, `opencode-peer` kế thừa native `opencode`;
+wrapper chuyển nguyên subcommand `serve` do Paseo cấp, giữ
+`OPENCODE_CONFIG_CONTENT` chứa bridge và dùng `OPENCODE_CONFIG` cho permission
+riêng của Peer. Không thêm `--pure acp` hoặc ghi đè bridge overlay.
+Permission và deny-wrapper vẫn chặn delegation/control MCP. Catalog portable còn:
 
 - `aibox/deepseek-v4-flash`;
 - `aibox/glm-5.2`.

@@ -311,6 +311,14 @@
     {
       "source": "callback-plugin/test/relay.test.ts",
       "destination": "callback-plugin/test/relay.test.ts"
+    },
+    {
+      "source": "tests/test_opencode_peer.py",
+      "destination": "tests/test_opencode_peer.py"
+    },
+    {
+      "source": "callback-plugin/test/compatibility.test.ts",
+      "destination": "callback-plugin/test/compatibility.test.ts"
     }
   ]
 }

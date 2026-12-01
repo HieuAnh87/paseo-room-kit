@@ -53,7 +53,7 @@ function localServices(): Services {
 export function startRelay(server: PluginServerContext, services: Services = localServices()) {
   let closed = false;
   let ready = false;
-  const remove = server.on("agent.turn_ended", async ({agent}) => {
+  const remove = server.addHook("agent.turn.after", async ({agent}) => {
     // The event snapshot has no labels. The owner CLI validates canonical
     // labels, native binding, epoch and assignment; it chooses the recipient.
     if (!/(?:-peer|-reviewer)$/.test(agent.provider.split("/")[0] ?? "") || !/^[0-9a-f-]{36}$/i.test(agent.id)) return;

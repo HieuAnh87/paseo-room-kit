@@ -122,3 +122,42 @@ archived và final handback HANDBACK_READY. Đây là engineering acceptance sau
 report normalization; không phải Human acceptance hoặc strict first-run E2E PASS.
 Fixture tracked không thay đổi; tooling tạo metadata `.serena` chưa tracked.
 Binding/session smoke đã đóng; các lease trước đó không được nâng cấp.
+
+### Tương thích Paseo 0.17.3 (2026-11-24)
+
+Sau khi daemon lên 0.17.3, manifest cũ `>=0.11.2 <0.12.0` khiến plugin callback
+bị từ chối nạp. SDK của callback plugin được nâng lên 0.17.3, manifest giới hạn
+`>=0.17.3 <0.18.0`, và hook chuyển sang
+`server.addHook("agent.turn.after", async handler)`. Chỉ reload `room-callback`;
+không restart hoặc hạ phiên bản daemon, không bật native injection để né guard.
+
+Regression tests, typecheck SDK mới, plugin `running` và heartbeat được proxy
+chấp nhận là các bằng chứng riêng biệt. Với cấu hình Room tắt native catalog,
+`tools/list` theo caller có thể trả `Method not found` trong khi catalog top-level
+vẫn hoạt động; riêng kết quả này không chứng minh API đã đổi sau update.
+
+Transport healthy không cấp quyền dispatch. Phiên Lead ad-hoc chưa được Human
+bind vẫn bị từ chối với `Lead cannot create a Peer without active managed
+workspace and lease authority.` Cần binding LP/SLP hợp lệ trước khi thử Peer → Lead;
+không tự tạo lease, sửa labels hoặc tắt callback để vượt chốt này.
+
+
+### Tương thích Paseo 0.18.2 (2026-12-01)
+
+CLI, daemon và Desktop hiện là 0.18.2. Manifest 0.17.x đã khiến
+`room-callback` không nạp; SDK được pin 0.18.2 và manifest hỗ trợ
+`>=0.18.2 <0.19.0`. Giữ `server.addHook("agent.turn.after", async handler)`;
+không mở rộng sang minor chưa kiểm tra. Chỉ reload `room-callback`, không
+restart daemon hoặc thay đổi authority/native injection.
+
+Regression test kiểm tra host 0.18.2 được nhận, host 0.19.0 bị từ chối,
+đăng ký/cleanup hook, bounded retry, readiness và lọc Peer identity. Sau
+reload, plugin `running` và installed proxy chấp nhận heartbeat còn mới,
+đúng digest. Đây là kiểm chứng load/readiness trên host mới; không tuyên bố
+đã chạy lại một E2E Lead → Peer → acceptance trên 0.18.2.
+
+Pin riêng/public và doctor được đồng bộ về 0.18.2. Native OpenCode launcher
+chuyển nguyên `serve` từ Paseo, giữ bridge overlay `OPENCODE_CONFIG_CONTENT`,
+vẫn nạp permission role qua `OPENCODE_CONFIG`; không thêm `--pure acp`.
+Tests launcher và compatibility được đưa vào public export allowlist.
+`plugin/` Room Flow vẫn là tích hợp 0.9.x tùy chọn, không thuộc baseline mới.

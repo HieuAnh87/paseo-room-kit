@@ -9,7 +9,7 @@ Task mới chọn L, LP (mặc định khi Human bind root Lead) hoặc SLP, v�
 ## Runtime snapshot
 
 Bảng dưới là snapshot lịch sử của lần kiểm kê trước. Pin Paseo hiện tại trong
-`versions.lock.json` là `0.11.2`; kiểm tra app/CLI/daemon live bằng doctor.
+`versions.lock.json` là `0.18.2` (revalidate ngày 2026-12-01); kiểm tra app/CLI/daemon live bằng doctor.
 
 | Hạng mục | Giá trị tại thời điểm chụp |
 |---|---|

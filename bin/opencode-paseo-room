@@ -21,8 +21,15 @@ if [[ ! -r "$role_config" ]]; then
 fi
 
 export OPENCODE_CONFIG="$role_config"
-export OPENCODE_CONFIG_CONTENT="$(<"$role_config")"
+# Preserve Paseo's per-launch config content (including its V2 bridge plugin).
+# OpenCode merges this role file with the user's provider/auth configuration.
 export PASEO_ROOM_ROLE="$role"
 export PATH="${HOME}/.local/share/paseo-room-bin:${PATH}"
 
-exec "$opencode_bin" --pure acp "$@"
+# The native adapter supplies `serve ...`. Do not fall into the ordinary
+# interactive/background service, which may not have loaded this role config.
+if [[ $# -eq 0 ]]; then
+  printf 'OpenCode room launcher requires a subcommand (Paseo supplies serve)\n' >&2
+  exit 2
+fi
+exec "$opencode_bin" "$@"

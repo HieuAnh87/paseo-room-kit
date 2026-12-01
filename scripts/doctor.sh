@@ -208,6 +208,7 @@ python3 "${repo_root}/tests/test_room_callbacks.py" || failures=$((failures + 1)
 python3 "${repo_root}/tests/test_attention.py" || failures=$((failures + 1))
 python3 "${repo_root}/tests/test_land.py" || failures=$((failures + 1))
 python3 "${repo_root}/tests/test_tasks.py" || failures=$((failures + 1))
+python3 "${repo_root}/tests/test_opencode_peer.py" || failures=$((failures + 1))
 python3 "${repo_root}/tests/test_codex_model_catalog.py" || failures=$((failures + 1))
 python3 "${repo_root}/tests/test_public_export.py" || failures=$((failures + 1))
 python3 -c 'import pathlib, sys; [compile(path.read_text(), str(path), "exec") for path in map(pathlib.Path, sys.argv[1:])]' \

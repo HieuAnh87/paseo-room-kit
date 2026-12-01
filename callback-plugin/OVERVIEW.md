@@ -1,8 +1,8 @@
 # Room callback
 
-Server-only trusted local plugin for Paseo 0.11.2 and room-kit. It subscribes to
-`agent.turn_ended` and invokes the installed room workflow CLI. No UI, vendor API,
-credentials, or model polling is used.
+Server-only trusted local plugin for Paseo 0.18.2–0.18.x and room-kit. It subscribes to
+`agent.turn.after` through `server.addHook` and invokes the installed room workflow
+CLI. No UI, vendor API, credentials, or model polling is used.
 
 The proxy chooses native callbacks when the scoped catalog supports them.
 Otherwise it requires a fresh private plugin heartbeat and labels newly created
@@ -33,13 +33,7 @@ OS authentication or authority. This follows room-kit's cooperative owner-shell
 boundary. Outbox payloads are limited to 64 KiB. A stored message ID prevents
 duplicate local dispatch; ambiguous network delivery still needs inspection.
 
-```sh
-npm ci --ignore-scripts
-npm test
-npm run typecheck
-paseo plugin install /absolute/path/to/paseo-room-kit/callback-plugin
-paseo plugin reload room-callback
-```
+
 
 Changing source requires typecheck and plugin reload. Keep the manifest version
 range accurate before upgrading Paseo. No `injectIntoAgents` configuration change

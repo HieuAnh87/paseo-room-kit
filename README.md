@@ -32,7 +32,7 @@ The repository contains role profiles, provider routing, the role-aware Paseo MC
 - Human accept/abandon, bounded reopen, uncertain delivery resolution, and
   archive use protected epoch-aware operations; generic prompt/archive bypasses
   are denied.
-- Custom internal SLP providers set Paseo 0.11.2 `paseoTools.enabled=false`;
+- Custom internal SLP providers set Paseo 0.18.2 `paseoTools.enabled=false`;
   the role-aware proxy remains their only Paseo control surface even if global
   tool injection is enabled later.
 - Legacy Lead visibility and cleanup use workspace + parentage + lease authority
@@ -125,6 +125,11 @@ missing/non-regular sources, and unsafe or non-empty destinations. The output
 manifest enumerates every exported file. See the candidate's
 [`MIGRATION.md`](public-export/MIGRATION.md) for a fresh-history workflow; the
 exporter does not initialize a repository, change remotes, or push.
+
+The current validated Paseo baseline is **0.18.2**. The `room-callback` SDK
+and manifest target `>=0.18.2 <0.19.0`; older plugin/API baselines are not
+implicitly supported. The optional `plugin/` Flow view remains a legacy
+0.9.x integration and is not installed by the kit.
 
 Detailed architecture and operations notes are under [docs/](docs/README.md). Version pins are recorded in [versions.lock.json](versions.lock.json).
 

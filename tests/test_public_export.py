@@ -89,6 +89,7 @@ EXPECTED_PAYLOADS = {
     "templates/SUPERVISOR_NOTEBOOK.md",
     "templates/codex-config.minimal.toml",
     "templates/lead-leases.empty.json",
+    "tests/test_opencode_peer.py",
     "tests/test_portability.py",
     "tests/test_proxy_handback.py",
     "tests/test_workflow.py",
@@ -110,6 +111,7 @@ EXPECTED_PAYLOADS = {
     'callback-plugin/index.server.ts',
     'callback-plugin/server/relay.ts',
     'callback-plugin/test/relay.test.ts',
+    'callback-plugin/test/compatibility.test.ts',
 }
 
 EXCLUDED_SOURCE_PATHS = {
@@ -131,7 +133,7 @@ class PublicExportTest(unittest.TestCase):
         root_lock = json.loads(
             (ROOT / "versions.lock.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(root_lock["paseo"], "0.11.2")
+        self.assertEqual(root_lock["paseo"], "0.18.2")
 
         public_lock_path = ROOT / "public-export/versions.lock.json"
         if not public_lock_path.is_file():
